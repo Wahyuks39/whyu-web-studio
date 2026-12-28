@@ -25,9 +25,12 @@ app.post('/api/order', async (req, res) => {
   };
 
   try {
-    const response = await fetch('http://127.0.0.1:3101/order', {
+    const response = await fetch(`${process.env.ORDER_BRIDGE_URL}/order`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${process.env.ORDER_BRIDGE_TOKEN}`
+      },
       body: JSON.stringify(order)
     });
 
