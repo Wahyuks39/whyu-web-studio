@@ -1,0 +1,52 @@
+import express from 'express';
+import 'dotenv/config';
+
+const app = express();
+app.use(express.json());
+app.use(express.static('public'));
+
+app.post('/api/order', async (req, res) => {
+  const { name, whatsapp, service, budget, deadline, description } = req.body;
+
+  if (!name || !whatsapp || !service || !description) {
+    return res.status(400).json({
+      success: false,
+      message: 'Mohon lengkapi data pesanan.'
+    });
+  }
+
+  const order = {
+    orderId: 'WHYU-' + Date.now().toString().slice(-7),
+    name, whatsapp, service,
+    budget: budget || 'Belum ditentukan',
+    deadline: deadline || 'Fleksibel',
+    description,
+    createdAt: new Date().toLocaleString('id-ID')
+  };
+
+  try {
+    const response = await fetch('http://127.0.0.1:3101/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+
+    if (!response.ok) throw new Error('WhatsApp bridge gagal');
+
+    res.json({
+      success: true,
+      orderId: order.orderId,
+      message: 'Pesanan berhasil dikirim!'
+    });
+  } catch (error) {
+    console.error(error.message);
+    res.status(503).json({
+      success: false,
+      message: 'Notifikasi belum terkirim. Silakan coba lagi.'
+    });
+  }
+});
+
+app.listen(3000, () => {
+  console.log('WHYU ORDER SYSTEM aktif di port 3000');
+});

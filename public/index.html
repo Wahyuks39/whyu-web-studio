@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order | WHYU WEB STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#edf5ff;font-family:Arial,sans-serif;padding:25px 16px}
+main{max-width:520px;margin:35px auto}
+.brand{color:#82caff;font-size:13px;letter-spacing:3px;font-weight:bold}
+h1{font-size:32px;margin:14px 0 8px}
+p{color:#9aacc2;line-height:1.6;font-size:14px}
+form{margin-top:28px;background:#102238;border:1px solid #24415e;padding:23px;border-radius:20px}
+label{display:block;font-size:13px;margin:18px 0 8px;color:#cbdcf0}
+input,select,textarea{width:100%;padding:14px;background:#09192a;border:1px solid #29445f;border-radius:10px;color:white;font-size:14px;outline:none}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;margin-top:24px;padding:15px;border:0;border-radius:11px;background:#8acbff;color:#071526;font-weight:bold;font-size:15px}
+button:disabled{opacity:.5}
+#result{margin-top:15px;font-size:14px}
+.note{font-size:11px;color:#8195ad;margin-top:15px}
+</style>
+
+<style>
+body {
+  background-image:
+    radial-gradient(ellipse at 10% 10%, #16446b55, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #17659b33, transparent 45%);
+  background-attachment: fixed;
+}
+main {
+  animation: appear .7s ease both;
+}
+form {
+  animation: rise .8s ease both;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+form:focus-within {
+  border-color: #69baff;
+  box-shadow: 0 0 25px #399ce522;
+}
+input, select, textarea {
+  transition: border-color .2s ease, background .2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #83caff;
+  background: #10243a;
+}
+button {
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #68bfff33;
+}
+button:active {
+  transform: scale(.98);
+}
+.success-card {
+  margin-top: 18px;
+  padding: 22px 16px;
+  text-align: center;
+  border: 1px solid #65d6a766;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#123b3b,#102c3b);
+  animation: successIn .45s ease both;
+}
+.success-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border: 2px solid #70e3b1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #70e3b1;
+  font-size: 29px;
+  animation: checkPop .5s .1s ease both;
+}
+.success-card h3 {
+  color: #8af0c2;
+  margin: 8px 0;
+}
+.success-card p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.success-id {
+  color: #b8e6ff;
+  font-weight: bold;
+}
+@keyframes appear {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes rise {
+  from {opacity:0; transform:translateY(16px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@keyframes successIn {
+  from {opacity:0; transform:translateY(12px) scale(.98)}
+  to {opacity:1; transform:translateY(0) scale(1)}
+}
+@keyframes checkPop {
+  from {transform:scale(.5); opacity:0}
+  to {transform:scale(1); opacity:1}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+\n
+
+\n
+
+
+
+<style>
+#orderForm .form-banner {
+  display:flex;
+  justify-content:center;
+  margin:0 0 15px;
+}
+#orderForm .form-banner img {
+  width:230px !important;
+  height:230px !important;
+  min-width:230px !important;
+  max-width:230px !important;
+  max-height:230px !important;
+  object-fit:cover !important;
+  cursor:zoom-in;
+}
+</style>
+
+
+<style id="banner-force">
+#orderForm .form-banner img {
+  width:200px !important;
+  height:200px !important;
+  min-width:200px !important;
+  max-width:200px !important;
+  min-height:200px !important;
+  max-height:200px !important;
+  object-fit:cover !important;
+  display:block !important;
+}
+#orderForm .form-banner {
+  display:flex !important;
+  justify-content:center !important;
+}
+</style>
+
+</head>
+<body>
+<main>\n
+<div class="brand">WHYU WEB STUDIO</div>
+<h1>Open Jasa Pembuatan Website</h1>
+<p>Ceritakan website yang ingin kamu buat. Aku akan menghubungimu untuk konfirmasi pesanan.</p>
+
+
+<form id="orderForm"><div class="form-banner"><img src="whyu-banner.png" alt="WHYU"></div>
+<label>Nama lengkap</label>
+<input name="name" placeholder="Nama kamu" required>
+
+<label>Nomor WhatsApp</label>
+<input name="whatsapp" placeholder="08xxxxxxxxxx" required>
+
+<label>Jenis website</label>
+<select name="service" required>
+<option value="">Pilih layanan</option>
+<option>Personal Website / Portfolio</option>
+<option>Website Bisnis & UMKM</option>
+<option>Website Undangan Digital</option>
+<option>Website Komunitas</option>
+<option>Landing Page</option>
+<option>Website Interaktif & Mini Game</option>
+<option>Website Custom</option>
+</select>
+
+<label>Target pengerjaan</label>
+<input name="deadline" placeholder="Contoh: 2 minggu">
+
+<label>Deskripsi website</label>
+<textarea name="description" placeholder="Ceritakan konsep dan fitur yang kamu inginkan..." required></textarea>
+
+<button id="submitBtn">Kirim Pesanan →</button>
+<div id="result"></div>
+<div class="note">Data pesanan akan dikirim kepada admin WHYU WEB STUDIO untuk keperluan konfirmasi.</div>
+</form>
+</main>
+
+<script>
+const form=document.getElementById('orderForm');
+const btn=document.getElementById('submitBtn');
+const result=document.getElementById('result');
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ btn.disabled=true;
+ btn.textContent='Mengirim...';
+ result.textContent='';
+ try{
+  const data=Object.fromEntries(new FormData(form));
+  const response=await fetch('/api/order',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(data)
+  });
+  const answer=await response.json();
+  if(!response.ok)throw new Error(answer.message);
+  result.innerHTML = `
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h3>PESANAN BERHASIL TERKIRIM!</h3>
+      <p>Terima kasih sudah mempercayakan idemu kepada WHYU WEB STUDIO.</p>
+      <p class="success-id">ID: ${answer.orderId}</p>
+      <p>Pesananmu sudah diteruskan kepada admin untuk dikonfirmasi.</p>
+    </div>`;
+  form.reset();
+ }catch(err){
+  result.textContent=err.message||'Gagal mengirim pesanan. Coba lagi.';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Kirim Pesanan →';
+ }
+});
+</script>
+
+<div id="imagePreview" onclick="this.style.display='none'">
+  <button type="button" onclick="event.stopPropagation();document.getElementById('imagePreview').style.display='none'">×</button>
+  <img src="whyu-banner.png" alt="Pratinjau WHYU WEB STUDIO">
+  <p>Ketuk di luar foto untuk menutup</p>
+</div>
+<style>
+#imagePreview {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:#020914ee; align-items:center; justify-content:center;
+  flex-direction:column; padding:20px;
+}
+#imagePreview img {
+  max-width:95%; max-height:75vh; object-fit:contain;
+  border-radius:16px; box-shadow:0 0 35px #58baff44;
+}
+#imagePreview button {
+  align-self:flex-end; width:42px; margin:0 0 15px;
+  font-size:25px; background:#17334d; color:white;
+}
+#imagePreview p { color:#a9c7df; font-size:12px; }
+</style>
+<script>
+document.querySelector('.form-banner img')?.addEventListener('click',()=>{
+  document.getElementById('imagePreview').style.display='flex';
+});
+</script>
+</body>
+
+</html>

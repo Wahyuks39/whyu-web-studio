@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order | WHYU WEB STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#edf5ff;font-family:Arial,sans-serif;padding:25px 16px}
+main{max-width:520px;margin:35px auto}
+.brand{color:#82caff;font-size:13px;letter-spacing:3px;font-weight:bold}
+h1{font-size:32px;margin:14px 0 8px}
+p{color:#9aacc2;line-height:1.6;font-size:14px}
+form{margin-top:28px;background:#102238;border:1px solid #24415e;padding:23px;border-radius:20px}
+label{display:block;font-size:13px;margin:18px 0 8px;color:#cbdcf0}
+input,select,textarea{width:100%;padding:14px;background:#09192a;border:1px solid #29445f;border-radius:10px;color:white;font-size:14px;outline:none}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;margin-top:24px;padding:15px;border:0;border-radius:11px;background:#8acbff;color:#071526;font-weight:bold;font-size:15px}
+button:disabled{opacity:.5}
+#result{margin-top:15px;font-size:14px}
+.note{font-size:11px;color:#8195ad;margin-top:15px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">WHYU WEB STUDIO</div>
+<h1>Let's build your website.</h1>
+<p>Ceritakan website yang ingin kamu buat. Aku akan menghubungimu untuk konfirmasi pesanan.</p>
+
+<form id="orderForm">
+<label>Nama lengkap</label>
+<input name="name" placeholder="Nama kamu" required>
+
+<label>Nomor WhatsApp</label>
+<input name="whatsapp" placeholder="08xxxxxxxxxx" required>
+
+<label>Jenis website</label>
+<select name="service" required>
+<option value="">Pilih layanan</option>
+<option>Personal Website / Portfolio</option>
+<option>Website Bisnis & UMKM</option>
+<option>Website Undangan Digital</option>
+<option>Website Komunitas</option>
+<option>Landing Page</option>
+<option>Website Interaktif & Mini Game</option>
+<option>Website Custom</option>
+</select>
+
+<label>Budget</label>
+<select name="budget">
+<option>Belum ditentukan</option>
+<option>Di bawah Rp100.000</option>
+<option>Rp100.000 - Rp300.000</option>
+<option>Rp300.000 - Rp500.000</option>
+<option>Di atas Rp500.000</option>
+</select>
+
+<label>Target pengerjaan</label>
+<input name="deadline" placeholder="Contoh: 2 minggu">
+
+<label>Deskripsi website</label>
+<textarea name="description" placeholder="Ceritakan konsep dan fitur yang kamu inginkan..." required></textarea>
+
+<button id="submitBtn">Kirim Pesanan →</button>
+<div id="result"></div>
+<div class="note">Data pesanan akan dikirim kepada admin WHYU WEB STUDIO untuk keperluan konfirmasi.</div>
+</form>
+</main>
+
+<script>
+const form=document.getElementById('orderForm');
+const btn=document.getElementById('submitBtn');
+const result=document.getElementById('result');
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ btn.disabled=true;
+ btn.textContent='Mengirim...';
+ result.textContent='';
+ try{
+  const data=Object.fromEntries(new FormData(form));
+  const response=await fetch('/api/order',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(data)
+  });
+  const answer=await response.json();
+  if(!response.ok)throw new Error(answer.message);
+  result.textContent='Pesanan berhasil dicatat! ID: '+answer.orderId;
+  form.reset();
+ }catch(err){
+  result.textContent=err.message||'Gagal mengirim pesanan. Coba lagi.';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Kirim Pesanan →';
+ }
+});
+</script>
+</body>
+</html>
