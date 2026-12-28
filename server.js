@@ -1,9 +1,15 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import 'dotenv/config';
 
 const app = express();
 app.use(express.json());
-app.use(express.static('public'));
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.post('/api/order', async (req, res) => {
   const { name, whatsapp, service, budget, deadline, description } = req.body;
